@@ -1,0 +1,70 @@
+Postman permet classiquement de tester les API.
+Il est aussi possible de créer et enregistrer des tests sous Postman, pour tester une API de façon automatisée.
+Cet article a été écrit en se basant sur l'article suivant :
+"https://www.guru99.com/postman-tutorial.html":https://www.guru99.com/postman-tutorial.html
+et en adaptant par rapport à la nouvelle version de Postman.
+Il est possible qu'entre temps, Postman ait encore évolué et que les différentes commandes ne soient pas tout à fait au même endroit : il faudra s'adapter.
+<h2>Créer un test</h2>
+Dans Postman, écrire une requête en get, par exemple :
+http://localhost/\rest_mediatekdocuments/livre
+Normalement la requête échoue car une authentification est demandée.
+Aller dans l'onglet "Authorization", choisir le type "Basic Auth", saisir le username et le password.
+Tester à nouveau la requête pour contrôler qu'elle marche.
+Aller dans l'onglet "Tests". 
+A droite se trouve un ensemble de syntaxes prédéfinies : cliquer sur "Status code: Code is 200". Normalement le code de test suivant s'est ajouté au centre :
+<pre><code>pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});</code></pre>
+Il est bien sûr possible de changer l'intitulé du test.
+Refaire "Send" mais cette fois, en dessous de la zone du test, aller dans "Test Results". Il doit normalement y avoir marqué "(1/1)" et surtout "PASS" sur fond vert, suivi de l'intitulé du test.
+Il est possible de mettre plusieurs tests à la suite, pour la même url.
+Par exemple, il est possible de contrôler une des valeurs retournée. Pour cela, dans la liste de droite, sélectionner "Response body:JSON value check". Le code suivant est ajouté :
+<pre><code>pm.test("Your test name", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.value).to.eql(100);
+});</code></pre>
+Il est bien sûr conseillé de changer l'intitulé du test, mais il faut surtout changer les informations de la dernière ligne : jsonDate.value (par la positon de la valeur à tester) et 100 (par la valeur attendue).
+Pour cela, aller dans la partie "Body", où l'on peut voir le résultat de la requête. Imaginons que le début ressemble à ceci :
+<pre><code>{
+    "code": 200,
+    "message": "OK",
+    "result": [
+        {
+            "id": "00017",
+            "ISBN": "",
+            "auteur": "Philippe Masson",
+            "titre": "Catastrophes au Brésil",
+            "image": "",
+            "collection": "",
+            "idrayon": "JN002",
+            "idpublic": "00004",
+            "idgenre": "10014",
+            "genre": "Policier",
+            "lePublic": "Ados",
+            "rayon": "Jeunesse romans"
+        },
+        ...</code></pre>
+On désire tester que, dans "result", le premier résultat (premier livre) a pour "id" la valeur "00017".
+Il faut remplacer jsonData.value par jsonData["result"][0].id et 100 par "00017", ce qui donne :
+<pre><code>pm.test("Your test name", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData["result"][0].id).to.eql("00017");
+});</code></pre>
+Cliquer sur "Send" et aller dans "Test Results". Cette fois il y a 2 tests et les 2 sont "PASS".
+Si le test échoue (par exemple en mettant "00018" au niveau du test puis "Send"), on obtient "FAIL" sur fond rouge, avec ce qui est attendu et ce qui est obtenu :
+<code>Your test name | AssertionError: expected '00017' to deeply equal '00018'</code>
+Remettre la bonne valeur.
+<h2>Créer une collection de tests</h2> 
+Il est possible de mémoriser les différents tests, portant aussi sur différentes url, dans une collection qui peut ensuite être exécutée en une seule fois.
+Dans Postman, à gauche, cliquer sur "Collections" puis sur "+" pour ajouter une collection.
+Donner un nom à la collection. Dans l'onglet "Authorization" de la collection, choisir Type "Basic Auth" puis saisir le username et le password.
+Tout en haut, retourner dans l'onglet de la recherche (GET...).
+Au dessus de "Send" se trouve le bouton "Save" avec une flèche à droite : cliquer sur la flèche et choisir "Save As".
+Dans la nouvelle fenêtre, partie "Save To", si nécessaire, remonter dans l'arborescence et sélectionner le nom de la collection qui vient d'être créée puis cliquer sur "Save".
+A gauche, l'url (avec les tests associés) a été ajoutée à la collection.
+Faire une autre recherche, par exemple :
+<code>http://localhost/rest_mediatekdocuments/revue</code>
+De la même manière que précédemment, ajouter des tests et les lancer.
+Sauver cette url, avec les tests associés, dans la même collection.
+Pour exécuter tout le contenu d'une collection : 
+A gauche, cliquer sur le nom de la collection. En haut à droite, cliquer sur "run". Normalement, les chemins des 2 tests apparaissent.Cliquer sur le bouton sur fond orange "Run..." suivi du nom de la collection. Cette fois tous les tests sont lancés.
