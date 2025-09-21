@@ -1,7 +1,3 @@
-<strong>Important :</strong><br>
-Il semblerait que la plupart des hébergeurs n'arrivent pas à interpréter la fonction filter_input. Par prudence, il est préférable de la remplacer. Allez dans 'Url.php', fonction 'recupMethodeHTTP()'. Si le return contient ceci : '<code>return filter_input(INPUT_SERVER, 'REQUEST_METHOD');</code>', remplacez le par : 
-<pre><code>return $_SERVER['REQUEST_METHOD'] ?? 'GET';</code></pre><br>
-
 Pour déployer l'API, vous pouvez, soit le faire chez un hébergeur, soit dans une VM en ligne. <br>
 Avant de décider, lisez bien les informations suivantes.
 
