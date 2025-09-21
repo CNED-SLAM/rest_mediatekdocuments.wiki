@@ -20,11 +20,13 @@ Le but est d'ajouter des en-êtes HTTP "X-auth-User" et "X-Auth-Pass" dans le fr
 ![Class Access](https://github.com/user-attachments/assets/56c9d33c-6d78-4e97-9174-34f6f3a49a3d)
 
 A tester.<br><br>
-Dans le cadre d'un déploiement, voici donc les 4 possibilités : <br>
-- trouver un hébergeur qui propose une offre gratuite mais sans bloquer les verbes HTTP (il faudrait tester alwaysdata) ;<br>
-- prendre une offre payante qui permet déviter les blocages ;<br>
-- modifier la logique d'entrée de l'API en mettant tout en GET et en ajoutant un paramètre dans l'URL pour connaître la méthode choisie ;<br>
-- installer l'API dans une VM en ligne (explications dans la seconde partie).<br>
+Dans le cadre d'un déploiement, voici donc les 4 possibilités :
+<ul>
+<li>trouver un hébergeur qui propose une offre gratuite mais sans bloquer les verbes HTTP (il faudrait tester alwaysdata) ;</li>
+<li>prendre une offre payante après avoir bien contrôlé qu'elle permet toutes les possibilités (plutôt déconseillé puisque c'est payant, sauf si un compte chez un hébergeur vous intéresse par la suite) ;</li>
+<li>modifier la logique d'entrée de l'API en mettant tout en GET et en ajoutant un paramètre dans l'URL pour connaître la méthode choisie (vraiment à éviter car ce ne serait plus une API "REST" et il y aurait des changements importants à faire dans le code de l'application C# et de l'API) ;</li>
+<li>installer l'API dans une VM en ligne, comme expliqué dans la seconde partie de ce guide (plus complexe à mettre en oeuvre).</li>
+</ul>
 Si vous faites le choix d'un hébergeur, il suffit alors de déployer l'API comme un site classique, en le copiant dans le dossier www (ou équivalent) de votre compte en ligne et en transférant le script de la BDD avec le phpMyAdmin en ligne de l'hébergeur. Il faut bien sûr modifier les informations de connexion à la BDD, dans l'API.
 
 
